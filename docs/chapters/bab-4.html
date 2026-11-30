@@ -597,11 +597,10 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">F_Kumulatif =</span> <span class="fu">cumsum</span>(f_ujian),</span>
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">Persen_Kum =</span> <span class="fu">round</span>(<span class="fu">cumsum</span>(f_ujian) <span class="sc">/</span> n <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabel_ujian, <span class="at">caption =</span> <span class="st">"Table 5: Distribusi Frekuensi Nilai Ujian Statistika (n =</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="st">↪ 30)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabel_ujian, <span class="at">caption =</span> <span class="st">"Table 5: Distribusi Frekuensi Nilai Ujian Statistika (n = 30)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 5: Distribusi Frekuensi Nilai Ujian Statistika (n = ↪ 30)</caption>
+<caption>Table 5: Distribusi Frekuensi Nilai Ujian Statistika (n = 30)</caption>
 <colgroup>
 <col style="width: 8%">
 <col style="width: 16%">
@@ -947,8 +946,7 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>mirip <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">21</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">C =</span> <span class="dv">20</span>, <span class="at">D =</span> <span class="dv">22</span>, <span class="at">E =</span> <span class="dv">18</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pie</span>(mirip, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">5</span>, <span class="st">"Set 2"</span>), <span class="at">main =</span> <span class="st">"Mana yang terbesar?"</span>)</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(mirip, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">5</span>, <span class="st">"Set 2"</span>), <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">main =</span> <span class="st">"Sekarang jelas:</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="st">↪ D"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(mirip, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">5</span>, <span class="st">"Set 2"</span>), <span class="at">border =</span> <span class="cn">NA</span>, <span class="at">main =</span> <span class="st">"Sekarang jelas: D"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1050,10 +1048,9 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>y_pol <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, f_ujian, <span class="dv">0</span>)</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(nilai_ujian, <span class="at">breaks =</span> batas_nyata_u, <span class="at">col =</span> <span class="st">"grey90"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">ylim =</span></span>
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">7</span>),</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="at">xlim =</span> <span class="fu">range</span>(x_pol), <span class="at">main =</span> <span class="st">"Poligon Frekuensi Nilai Ujian"</span>, <span class="at">xlab =</span> <span class="st">"Nilai</span></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="st">↪ Ujian"</span>,</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="st">"Frekuensi"</span>)</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x_pol, y_pol, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="at">xlim =</span> <span class="fu">range</span>(x_pol), <span class="at">main =</span> <span class="st">"Poligon Frekuensi Nilai Ujian"</span>, <span class="at">xlab =</span> <span class="st">"Nilai Ujian"</span>,</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="st">"Frekuensi"</span>)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x_pol, y_pol, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1071,15 +1068,14 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>y_ogive <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(f_p)) <span class="sc">/</span> n_p <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x_ogive, y_ogive, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>,</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span>),</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">xlab =</span> <span class="st">"Pendapatan Mingguan (USD)"</span>, <span class="at">ylab =</span> <span class="st">"Persentase Kumulatif</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="st">↪ (%)"</span>,</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Ogive 'Kurang Dari' Pendapatan Mingguan"</span>)</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> batas_nyata_p)</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">50</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey40"</span>)</span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>median_grafis <span class="ot">&lt;-</span> <span class="fu">approx</span>(y_ogive, x_ogive, <span class="at">xout =</span> <span class="dv">50</span>)<span class="sc">$</span>y</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> median_grafis, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>)</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(median_grafis, <span class="dv">8</span>, <span class="at">labels =</span> <span class="fu">paste0</span>(<span class="st">"~"</span>, <span class="fu">round</span>(median_grafis)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">col =</span></span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a><span class="st">"firebrick"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">xlab =</span> <span class="st">"Pendapatan Mingguan (USD)"</span>, <span class="at">ylab =</span> <span class="st">"Persentase Kumulatif (%)"</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Ogive 'Kurang Dari' Pendapatan Mingguan"</span>)</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> batas_nyata_p)</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">50</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey40"</span>)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>median_grafis <span class="ot">&lt;-</span> <span class="fu">approx</span>(y_ogive, x_ogive, <span class="at">xout =</span> <span class="dv">50</span>)<span class="sc">$</span>y</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> median_grafis, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(median_grafis, <span class="dv">8</span>, <span class="at">labels =</span> <span class="fu">paste0</span>(<span class="st">"~"</span>, <span class="fu">round</span>(median_grafis)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">col =</span></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="st">"firebrick"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1525,10 +1521,9 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="st">"Jumlah Paket"</span>)</span>
 <span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(batas_kirim, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(f_kirim)) <span class="sc">/</span> n_kirim <span class="sc">*</span> <span class="dv">100</span>, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, lwd</span>
 <span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="ot">=</span> <span class="dv">2</span>,</span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="at">col =</span> <span class="st">"#DD8452"</span>, <span class="at">xlab =</span> <span class="st">"Waktu pengiriman (jam)"</span>, <span class="at">ylab =</span> <span class="st">"Persentase</span></span>
-<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="st">↪ kumulatif (%)"</span>,</span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Ogive Waktu Pengiriman"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>))</span>
-<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">90</span>), <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey50"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="at">col =</span> <span class="st">"#DD8452"</span>, <span class="at">xlab =</span> <span class="st">"Waktu pengiriman (jam)"</span>, <span class="at">ylab =</span> <span class="st">"Persentase kumulatif (%)"</span>,</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Ogive Waktu Pengiriman"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>))</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">90</span>), <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey50"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1598,11 +1593,10 @@ Waktu   QRIS Tunai Debit E-Wallet Kartu Kredit
 <span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="at">F_Kumulatif =</span> <span class="fu">cumsum</span>(frekuensi_kk),</span>
 <span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="at">Persen_Kum =</span> <span class="fu">cumsum</span>(frekuensi_kk) <span class="sc">/</span> n_kk <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabel_kk, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">caption =</span> <span class="st">"Table 13: Distribusi Kepemilikan Kartu Kredit (n =</span></span>
-<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a><span class="st">↪ 80)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabel_kk, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">caption =</span> <span class="st">"Table 13: Distribusi Kepemilikan Kartu Kredit (n = 80)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 13: Distribusi Kepemilikan Kartu Kredit (n = ↪ 80)</caption>
+<caption>Table 13: Distribusi Kepemilikan Kartu Kredit (n = 80)</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Kelas</th>

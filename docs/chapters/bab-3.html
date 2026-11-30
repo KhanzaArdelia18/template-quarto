@@ -832,11 +832,10 @@ Kedokteran     Teknik
 <span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="at">Rata_pengeluaran =</span> <span class="fu">round</span>(<span class="fu">c</span>(mu_pengeluaran, <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_conv]),</span>
 <span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_purp]),</span>
 <span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_quota])), <span class="dv">3</span>)</span>
-<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Tabel 7: Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n =</span></span>
-<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a><span class="st">↪ 100)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Tabel 7: Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = 100)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Tabel 7: Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = ↪ 100)</caption>
+<caption>Tabel 7: Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = 100)</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Teknik</th>
@@ -1146,10 +1145,9 @@ Rata_jam_kerja_responden
        11.79667        14.57733 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(jam_sebenarnya, jam_dilaporkan, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>),</span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="at">xlab =</span> <span class="st">"Jam belajar sebenarnya (log aplikasi)"</span>, <span class="at">ylab =</span> <span class="st">"Jam belajar yang</span></span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="st">↪ dilaporkan"</span>,</span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Response Bias: Hampir Semua Titik di Atas Garis y = x"</span>)</span>
-<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="at">xlab =</span> <span class="st">"Jam belajar sebenarnya (log aplikasi)"</span>, <span class="at">ylab =</span> <span class="st">"Jam belajar yang dilaporkan"</span>,</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Response Bias: Hampir Semua Titik di Atas Garis y = x"</span>)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
