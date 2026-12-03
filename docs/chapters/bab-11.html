@@ -312,6 +312,7 @@ window.Quarto = {
   <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">8.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
   <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">8.12</span> Glosarium Istilah</a></li>
   <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">8.13</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#interpretasi-pemahaman-pribadi" id="toc-interpretasi-pemahaman-pribadi" class="nav-link" data-scroll-target="#interpretasi-pemahaman-pribadi"><span class="header-section-number">8.14</span> Interpretasi Pemahaman Pribadi</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/edit/main/chapters/bab-11.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -1655,6 +1656,24 @@ mean of x
 <blockquote class="blockquote">
 <p><strong>Jembatan ke sesi berikutnya:</strong> uji <span class="math inline">\(t\)</span> hanya membandingkan dua mean. Bagaimana jika ada tiga kelompok atau lebih, misalnya enam jenis pakan pada <code>chickwts</code>? Melakukan banyak uji <span class="math inline">\(t\)</span> berpasangan menggelembungkan kesalahan Tipe I (ingat uji berganda). Pertemuan 12 memperkenalkan uji <span class="math inline">\(F\)</span> dan <em>One-Way ANOVA</em> sebagai solusinya.</p>
 </blockquote>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+<section id="interpretasi-pemahaman-pribadi" class="level2" data-number="8.14">
+<h2 data-number="8.14" class="anchored" data-anchor-id="interpretasi-pemahaman-pribadi"><span class="header-section-number">8.14</span> Interpretasi Pemahaman Pribadi</h2>
+<ol type="1">
+<li><p><strong>Pilih uji lihat dari cara datanya diambil.</strong> Satu kelompok dibandingkan dengan satu angka -&gt; uji satu sampel. Dua kelompok orang yang berbeda -&gt; uji independen. Orang yang sama diukur dua kali (sebelum dan sesudah) -&gt; uji berpasangan.</p></li>
+<li><p><strong>Uji z atau uji t?</strong> Kalau simpangan baku populasi (σ) diketahui, pakai z. Kalau tidak diketahui (hampir selalu begitu), pakai t. Jadi anggap saja t itu pilihan utama.</p></li>
+<li><p><strong>Distribusi t “lebih hati-hati” daripada z.</strong> Karena σ cuma ditebak dari data, hasilnya lebih tidak pasti, apalagi kalau datanya sedikit. Kalau tetap pakai angka z (1,96) untuk data sedikit, peluang salah bisa naik jadi sekitar 10%, padahal maunya 5%.</p></li>
+<li><p><strong>Syarat uji t:</strong> data diambil acak dan tiap data tidak saling memengaruhi, serta bentuk datanya kira-kira normal. Cek pakai grafik (histogram, boxplot, QQ-plot). Makin sedikit datanya, makin harus rapi (tanpa outlier).</p></li>
+<li><p><strong>Uji t satu sampel</strong> dipakai untuk menjawab “rata-rata kita sudah memenuhi target belum?”. Contohnya waktu penyelesaian tiket: rata-ratanya 25,7 jam, ternyata terbukti lebih lama dari target 24 jam (p = 0,015).</p></li>
+<li><p><strong>Untuk dua kelompok berbeda, pakai Welch.</strong> Welch tetap aman walaupun sebaran data kedua kelompok tidak sama. Uji pooled hanya cocok kalau sebarannya sama, dan kalau dipaksakan hasilnya bisa menyesatkan.</p></li>
+<li><p><strong>Uji berpasangan melihat selisih tiap orang.</strong> Jadi yang dibandingkan adalah perubahan dalam diri masing-masing orang, bukan perbedaan antarorang. Itu sebabnya lebih peka. Di contoh pelatihan, kalau salah pakai uji independen, kenaikan skor yang jelas malah tampak tidak signifikan.</p></li>
+<li><p><strong>Jangan lapor p-value saja.</strong> Sertakan juga: jenis uji, nilai t dan df, selisih rata-rata beserta selang kepercayaannya, dan besar efek (Cohen’s d), lalu tutup dengan kesimpulan yang nyambung dengan konteks.</p></li>
+<li><p><strong>Jangan menyimpulkan berlebihan.</strong> “Tidak signifikan” bukan berarti “pasti tidak ada pengaruh”, bisa jadi buktinya saja belum cukup. Selain itu, kenaikan skor sebelum-sesudah tanpa kelompok pembanding belum tentu karena pelatihannya.</p></li>
+<li><p><strong>Kesalahan yang paling sering terjadi:</strong> salah mengira data berpasangan itu independen (atau sebaliknya), pakai z untuk data sedikit, lupa mengatur arah uji (satu arah atau dua arah), serta tertukar urutan x dan y di <code>t.test(x, y)</code>.</p></li>
+</ol>
 <center>
 ──────────────────────────────────────
 </center>

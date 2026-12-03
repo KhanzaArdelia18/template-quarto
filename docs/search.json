@@ -1148,5 +1148,15 @@
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Uji z dan Uji t</span>"
     ]
+  },
+  {
+    "objectID": "chapters/bab-11.html#interpretasi-pemahaman-pribadi",
+    "href": "chapters/bab-11.html#interpretasi-pemahaman-pribadi",
+    "title": "8  Uji z dan Uji t",
+    "section": "8.14 Interpretasi Pemahaman Pribadi",
+    "text": "8.14 Interpretasi Pemahaman Pribadi\n\nPilih uji lihat dari cara datanya diambil. Satu kelompok dibandingkan dengan satu angka -&gt; uji satu sampel. Dua kelompok orang yang berbeda -&gt; uji independen. Orang yang sama diukur dua kali (sebelum dan sesudah) -&gt; uji berpasangan.\nUji z atau uji t? Kalau simpangan baku populasi (σ) diketahui, pakai z. Kalau tidak diketahui (hampir selalu begitu), pakai t. Jadi anggap saja t itu pilihan utama.\nDistribusi t “lebih hati-hati” daripada z. Karena σ cuma ditebak dari data, hasilnya lebih tidak pasti, apalagi kalau datanya sedikit. Kalau tetap pakai angka z (1,96) untuk data sedikit, peluang salah bisa naik jadi sekitar 10%, padahal maunya 5%.\nSyarat uji t: data diambil acak dan tiap data tidak saling memengaruhi, serta bentuk datanya kira-kira normal. Cek pakai grafik (histogram, boxplot, QQ-plot). Makin sedikit datanya, makin harus rapi (tanpa outlier).\nUji t satu sampel dipakai untuk menjawab “rata-rata kita sudah memenuhi target belum?”. Contohnya waktu penyelesaian tiket: rata-ratanya 25,7 jam, ternyata terbukti lebih lama dari target 24 jam (p = 0,015).\nUntuk dua kelompok berbeda, pakai Welch. Welch tetap aman walaupun sebaran data kedua kelompok tidak sama. Uji pooled hanya cocok kalau sebarannya sama, dan kalau dipaksakan hasilnya bisa menyesatkan.\nUji berpasangan melihat selisih tiap orang. Jadi yang dibandingkan adalah perubahan dalam diri masing-masing orang, bukan perbedaan antarorang. Itu sebabnya lebih peka. Di contoh pelatihan, kalau salah pakai uji independen, kenaikan skor yang jelas malah tampak tidak signifikan.\nJangan lapor p-value saja. Sertakan juga: jenis uji, nilai t dan df, selisih rata-rata beserta selang kepercayaannya, dan besar efek (Cohen’s d), lalu tutup dengan kesimpulan yang nyambung dengan konteks.\nJangan menyimpulkan berlebihan. “Tidak signifikan” bukan berarti “pasti tidak ada pengaruh”, bisa jadi buktinya saja belum cukup. Selain itu, kenaikan skor sebelum-sesudah tanpa kelompok pembanding belum tentu karena pelatihannya.\nKesalahan yang paling sering terjadi: salah mengira data berpasangan itu independen (atau sebaliknya), pakai z untuk data sedikit, lupa mengatur arah uji (satu arah atau dua arah), serta tertukar urutan x dan y di t.test(x, y).\n\n\n──────────────────────────────────────",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Uji z dan Uji t</span>"
+    ]
   }
 ]
