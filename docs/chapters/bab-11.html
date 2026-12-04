@@ -1662,18 +1662,18 @@ mean of x
 </section>
 <section id="interpretasi-pemahaman-pribadi" class="level2" data-number="8.14">
 <h2 data-number="8.14" class="anchored" data-anchor-id="interpretasi-pemahaman-pribadi"><span class="header-section-number">8.14</span> Interpretasi Pemahaman Pribadi</h2>
-<ol type="1">
-<li><p><strong>Pilih uji lihat dari cara datanya diambil.</strong> Satu kelompok dibandingkan dengan satu angka -&gt; uji satu sampel. Dua kelompok orang yang berbeda -&gt; uji independen. Orang yang sama diukur dua kali (sebelum dan sesudah) -&gt; uji berpasangan.</p></li>
-<li><p><strong>Uji z atau uji t?</strong> Kalau simpangan baku populasi (σ) diketahui, pakai z. Kalau tidak diketahui (hampir selalu begitu), pakai t. Jadi anggap saja t itu pilihan utama.</p></li>
-<li><p><strong>Distribusi t “lebih hati-hati” daripada z.</strong> Karena σ cuma ditebak dari data, hasilnya lebih tidak pasti, apalagi kalau datanya sedikit. Kalau tetap pakai angka z (1,96) untuk data sedikit, peluang salah bisa naik jadi sekitar 10%, padahal maunya 5%.</p></li>
-<li><p><strong>Syarat uji t:</strong> data diambil acak dan tiap data tidak saling memengaruhi, serta bentuk datanya kira-kira normal. Cek pakai grafik (histogram, boxplot, QQ-plot). Makin sedikit datanya, makin harus rapi (tanpa outlier).</p></li>
-<li><p><strong>Uji t satu sampel</strong> dipakai untuk menjawab “rata-rata kita sudah memenuhi target belum?”. Contohnya waktu penyelesaian tiket: rata-ratanya 25,7 jam, ternyata terbukti lebih lama dari target 24 jam (p = 0,015).</p></li>
-<li><p><strong>Untuk dua kelompok berbeda, pakai Welch.</strong> Welch tetap aman walaupun sebaran data kedua kelompok tidak sama. Uji pooled hanya cocok kalau sebarannya sama, dan kalau dipaksakan hasilnya bisa menyesatkan.</p></li>
-<li><p><strong>Uji berpasangan melihat selisih tiap orang.</strong> Jadi yang dibandingkan adalah perubahan dalam diri masing-masing orang, bukan perbedaan antarorang. Itu sebabnya lebih peka. Di contoh pelatihan, kalau salah pakai uji independen, kenaikan skor yang jelas malah tampak tidak signifikan.</p></li>
-<li><p><strong>Jangan lapor p-value saja.</strong> Sertakan juga: jenis uji, nilai t dan df, selisih rata-rata beserta selang kepercayaannya, dan besar efek (Cohen’s d), lalu tutup dengan kesimpulan yang nyambung dengan konteks.</p></li>
-<li><p><strong>Jangan menyimpulkan berlebihan.</strong> “Tidak signifikan” bukan berarti “pasti tidak ada pengaruh”, bisa jadi buktinya saja belum cukup. Selain itu, kenaikan skor sebelum-sesudah tanpa kelompok pembanding belum tentu karena pelatihannya.</p></li>
-<li><p><strong>Kesalahan yang paling sering terjadi:</strong> salah mengira data berpasangan itu independen (atau sebaliknya), pakai z untuk data sedikit, lupa mengatur arah uji (satu arah atau dua arah), serta tertukar urutan x dan y di <code>t.test(x, y)</code>.</p></li>
-</ol>
+<ul>
+<li>Uji z dan uji t digunakan untuk membandingkan rata-rata dengan nilai acuan atau dengan rata-rata kelompok lain.</li>
+<li>Uji z digunakan jika simpangan baku populasi (σ) diketahui atau sampel sangat besar.</li>
+<li>Uji t digunakan jika σ tidak diketahui dan ditaksir dari data (s). Ini pilihan yang paling sering dipakai.</li>
+<li>Uji satu sampel: membandingkan rata-rata satu kelompok dengan sebuah angka target.</li>
+<li>Uji independen: membandingkan rata-rata dua kelompok yang berbeda. Gunakan Welch sebagai pilihan utama.</li>
+<li>Uji berpasangan: membandingkan dua pengukuran pada subjek yang sama, dengan menganalisis selisihnya.</li>
+<li>Asumsi uji t: data diambil acak, tiap data saling bebas, dan kira-kira berdistribusi normal.</li>
+<li>Jika P-Value &lt;= 0,05, maka H0 ditolak. Jika P-Value &gt; 0,05, maka gagal menolak H0.</li>
+<li>Selain P-Value, laporkan juga selisih rata-rata, selang kepercayaan, dan besar efek (Cohen’s d).</li>
+<li>Gagal menolak H0 bukan berarti tidak ada efek, dan desain pre-post tanpa kelompok kontrol belum tentu membuktikan efek perlakuan.</li>
+</ul>
 <center>
 ──────────────────────────────────────
 </center>
