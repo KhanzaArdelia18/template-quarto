@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Deskripsi singkat tentang buku">
+
+<title>9&nbsp; Uji F dan One-Way ANOVA – Introduction to Statistics Praticum</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references/referensi.html" rel="next">
+<link href="../chapters/bab-11.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="author" content="Khanza Ardelia Sumardi">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-12.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Introduction to Statistics Praticum</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="../Introduction-to-Statistics-Praticum.pdf" title="Pratinjau PDF" class="quarto-navigation-tool px-1" aria-label="Pratinjau PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="../epub-reader.html" title="Pratinjau EPUB" class="quarto-navigation-tool px-1" aria-label="Pratinjau EPUB"><i class="bi bi-journal"></i></a>
+    <a href="https://github.com/KhanzaArdelia18/template-quarto.git" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kata Pengantar</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamental Statistics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Jenis Data dan Skala Pengukuran</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pengumpulan dan Sampling Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Penyajian dan Visualisasi Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ukuran Pemusatan dan Penyebaran Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Distribusi Sampling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji z dan Uji t</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references/referensi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referensi</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#masalah-uji-berganda" id="toc-masalah-uji-berganda" class="nav-link active" data-scroll-target="#masalah-uji-berganda"><span class="header-section-number">9.1</span> Masalah Uji Berganda</a></li>
+  <li><a href="#uji-f-membandingkan-dua-varians" id="toc-uji-f-membandingkan-dua-varians" class="nav-link" data-scroll-target="#uji-f-membandingkan-dua-varians"><span class="header-section-number">9.2</span> Uji F: Membandingkan Dua Varians</a>
+  <ul class="collapse">
+  <li><a href="#distribusi-f" id="toc-distribusi-f" class="nav-link" data-scroll-target="#distribusi-f"><span class="header-section-number">9.2.1</span> Distribusi F</a></li>
+  <li><a href="#contoh-konsistensi-dua-mesin-pengisi" id="toc-contoh-konsistensi-dua-mesin-pengisi" class="nav-link" data-scroll-target="#contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">9.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</a></li>
+  </ul></li>
+  <li><a href="#logika-one-way-anova" id="toc-logika-one-way-anova" class="nav-link" data-scroll-target="#logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</a>
+  <ul class="collapse">
+  <li><a href="#hipotesis" id="toc-hipotesis" class="nav-link" data-scroll-target="#hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</a></li>
+  <li><a href="#antarkelompok-vs-dalam-kelompok" id="toc-antarkelompok-vs-dalam-kelompok" class="nav-link" data-scroll-target="#antarkelompok-vs-dalam-kelompok"><span class="header-section-number">9.3.2</span> Antarkelompok vs Dalam Kelompok</a></li>
+  </ul></li>
+  <li><a href="#dekomposisi-variasi" id="toc-dekomposisi-variasi" class="nav-link" data-scroll-target="#dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</a>
+  <ul class="collapse">
+  <li><a href="#rumus" id="toc-rumus" class="nav-link" data-scroll-target="#rumus"><span class="header-section-number">9.4.1</span> Rumus</a></li>
+  <li><a href="#perhitungan-manual-tiga-metode-belajar" id="toc-perhitungan-manual-tiga-metode-belajar" class="nav-link" data-scroll-target="#perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">9.4.2</span> Perhitungan Manual: Tiga Metode Belajar</a></li>
+  </ul></li>
+  <li><a href="#tabel-anova" id="toc-tabel-anova" class="nav-link" data-scroll-target="#tabel-anova"><span class="header-section-number">9.5</span> Tabel ANOVA</a>
+  <ul class="collapse">
+  <li><a href="#menyusun-tabel" id="toc-menyusun-tabel" class="nav-link" data-scroll-target="#menyusun-tabel"><span class="header-section-number">9.5.1</span> Menyusun Tabel</a></li>
+  <li><a href="#dengan-aov" id="toc-dengan-aov" class="nav-link" data-scroll-target="#dengan-aov"><span class="header-section-number">9.5.2</span> Dengan aov()</a></li>
+  </ul></li>
+  <li><a href="#asumsi-dan-alternatif" id="toc-asumsi-dan-alternatif" class="nav-link" data-scroll-target="#asumsi-dan-alternatif"><span class="header-section-number">9.6</span> Asumsi dan Alternatif</a>
+  <ul class="collapse">
+  <li><a href="#welch-anova" id="toc-welch-anova" class="nav-link" data-scroll-target="#welch-anova"><span class="header-section-number">9.6.1</span> Welch ANOVA</a></li>
+  </ul></li>
+  <li><a href="#besar-efek-dan-uji-lanjut" id="toc-besar-efek-dan-uji-lanjut" class="nav-link" data-scroll-target="#besar-efek-dan-uji-lanjut"><span class="header-section-number">9.7</span> Besar Efek dan Uji Lanjut</a>
+  <ul class="collapse">
+  <li><a href="#eta-squared-eta2" id="toc-eta-squared-eta2" class="nav-link" data-scroll-target="#eta-squared-eta2"><span class="header-section-number">9.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</a></li>
+  <li><a href="#tukey-hsd-honestly-significant-difference" id="toc-tukey-hsd-honestly-significant-difference" class="nav-link" data-scroll-target="#tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.7.2</span> Tukey HSD (Honestly Significant Difference)</a></li>
+  </ul></li>
+  <li><a href="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts" id="toc-studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts"><span class="header-section-number">9.8</span> Studi Kasus Komprehensif: Pakan Anak Ayam (chickwts)</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-eksplorasi" id="toc-langkah-1-eksplorasi" class="nav-link" data-scroll-target="#langkah-1-eksplorasi"><span class="header-section-number">9.8.1</span> Langkah 1: Eksplorasi</a></li>
+  <li><a href="#langkah-2-hipotesis-dan-anova" id="toc-langkah-2-hipotesis-dan-anova" class="nav-link" data-scroll-target="#langkah-2-hipotesis-dan-anova"><span class="header-section-number">9.8.2</span> Langkah 2: Hipotesis dan ANOVA</a></li>
+  <li><a href="#langkah-3-asumsi" id="toc-langkah-3-asumsi" class="nav-link" data-scroll-target="#langkah-3-asumsi"><span class="header-section-number">9.8.3</span> Langkah 3: Asumsi</a></li>
+  <li><a href="#langkah-4-tukey-hsd" id="toc-langkah-4-tukey-hsd" class="nav-link" data-scroll-target="#langkah-4-tukey-hsd"><span class="header-section-number">9.8.4</span> Langkah 4: Tukey HSD</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.8.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  </ul></li>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">9.9</span> Latihan Mandiri</a>
+  <ul class="collapse">
+  <li><a href="#latihan-utama-plantgrowth" id="toc-latihan-utama-plantgrowth" class="nav-link" data-scroll-target="#latihan-utama-plantgrowth"><span class="header-section-number">9.9.1</span> Latihan Utama: PlantGrowth</a></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">9.9.2</span> Latihan Tambahan (Self-Check)</a></li>
+  </ul></li>
+  <li><a href="#kesalahan-umum-dalam-uji-f-dan-anova" id="toc-kesalahan-umum-dalam-uji-f-dan-anova" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-f-dan-anova"><span class="header-section-number">9.10</span> Kesalahan Umum dalam Uji <span class="math inline">\(F\)</span> dan ANOVA</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">9.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">9.12</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">9.13</span> Rangkuman dan Kesimpulan</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/edit/main/chapters/bab-12.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="masalah-uji-berganda" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="masalah-uji-berganda"><span class="header-section-number">9.1</span> Masalah Uji Berganda</h2>
+<p>Jika kita membandingkan <span class="math inline">\(k\)</span> kelompok dengan uji <span class="math inline">\(t\)</span> berpasangan-pasangan, banyaknya uji adalah <span class="math inline">\(\binom{k}{2}\)</span>, dan peluang setidaknya satu <em>false positive</em> (jika semua mean sebenarnya sama) mendekati <span class="math inline">\(1 - (1 - \alpha)^{\binom{k}{2}}.\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">8</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">k_kelompok =</span> k, <span class="at">banyak_uji_t =</span> <span class="fu">choose</span>(k, <span class="dv">2</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">P_minimal_1_false_positive =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.95</span><span class="sc">^</span><span class="fu">choose</span>(k, <span class="dv">2</span>), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  k_kelompok banyak_uji_t P_minimal_1_false_positive
+1          2            1                      0.050
+2          3            3                      0.143
+3          4            6                      0.265
+4          5           10                      0.401
+5          6           15                      0.537
+6          7           21                      0.659
+7          8           28                      0.762</code></pre>
+</div>
+</div>
+<p>Kita buktikan dengan simulasi: enam kelompok dari populasi yang sama persis (tidak ada perbedaan), lalu diuji dengan 15 uji t dan dengan satu ANOVA.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1201</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hasil <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">3000</span>, {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="dv">50</span>, <span class="dv">10</span>); g <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">each =</span> <span class="dv">10</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>p_t <span class="ot">&lt;-</span> <span class="fu">pairwise.t.test</span>(y, g, <span class="at">p.adjust.method =</span> <span class="st">"none"</span>)<span class="sc">$</span>p.value</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Banyak_uji_t =</span> <span class="fu">any</span>(p_t <span class="sc">&lt;=</span> <span class="fl">0.05</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">Satu_ANOVA =</span> <span class="fu">summary</span>(<span class="fu">aov</span>(y <span class="sc">~</span> g))[[<span class="dv">1</span>]][[<span class="st">"Pr(&gt;F)"</span>]][<span class="dv">1</span>] <span class="sc">&lt;=</span> <span class="fl">0.05</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rowMeans</span>(hasil), <span class="dv">3</span>) <span class="co"># proporsi "menemukan perbedaan" padahal tidak ada</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Banyak_uji_t   Satu_ANOVA 
+       0.353        0.051 </code></pre>
+</div>
+</div>
+<p>Pendekatan 15 uji <span class="math inline">\(t\)</span> “menemukan” perbedaan palsu jauh lebih sering dari 5%, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar 5%.</p>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+<section id="uji-f-membandingkan-dua-varians" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">9.2</span> Uji F: Membandingkan Dua Varians</h2>
+<section id="distribusi-f" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">9.2.1</span> Distribusi F</h3>
+<p>Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti <strong>distribusi <span class="math inline">\(F\)</span></strong> dengan dua derajat bebas:</p>
+<p><span class="math display">\[F = \frac{s_1^2}{s_2^2} \sim F(\text{df}_1 = n_1 - 1,\ \text{df}_2 = n_2 - 1)\]</span></p>
+<p>Sifat distribusi <span class="math inline">\(F\)</span>: nilainya selalu <strong>positif, menjulur kanan,</strong> dan berpusat di sekitar 1 (rasio varians yang sama).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">2</span>, <span class="dv">20</span>), <span class="dv">0</span>, <span class="dv">5</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">xlab =</span> <span class="st">"F"</span>, <span class="at">ylab =</span> <span class="st">"Kepadatan"</span>, <span class="at">main =</span> <span class="st">"Distribusi F untuk Beberapa Derajat Bebas"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">5</span>, <span class="dv">20</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#DD8452"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">10</span>, <span class="dv">50</span>), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#55A868"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#4C72B0"</span>, <span class="st">"#DD8452"</span>, <span class="st">"#55A868"</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"F(2, 20)"</span>, <span class="st">"F(5, 20)"</span>, <span class="st">"F(10, 50)"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="contoh-konsistensi-dua-mesin-pengisi" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">9.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</h3>
+<p>Sebuah pabrik membandingkan <strong>konsistensi</strong> (bukan rata-rata) dua mesin pengisi kopi. Mesin yang lebih konsisten (varians kecil) lebih disukai.</p>
+<p><span class="math inline">\(H_0: \sigma_A^2 = \sigma_B^2\)</span> vs <span class="math inline">\(H_1: \sigma_A^2 \neq \sigma_B^2\)</span>, <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1202</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>mesin_A <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">21</span>, <span class="dv">250</span>, <span class="fl">6.5</span>), <span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>mesin_B <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">16</span>, <span class="dv">250</span>, <span class="fl">3.8</span>), <span class="dv">1</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Var_A =</span> <span class="fu">var</span>(mesin_A), <span class="at">Var_B =</span> <span class="fu">var</span>(mesin_B)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Var_A  Var_B 
+60.020 21.577 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>F_hit <span class="ot">&lt;-</span> <span class="fu">var</span>(mesin_A) <span class="sc">/</span> <span class="fu">var</span>(mesin_B)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>df1 <span class="ot">&lt;-</span> <span class="fu">length</span>(mesin_A) <span class="sc">-</span> <span class="dv">1</span>; df2 <span class="ot">&lt;-</span> <span class="fu">length</span>(mesin_B) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>p_dua <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">min</span>(<span class="fu">pf</span>(F_hit, df1, df2), <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pf</span>(F_hit, df1, df2))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">F =</span> <span class="fu">round</span>(F_hit, <span class="dv">3</span>), <span class="at">df1 =</span> df1, <span class="at">df2 =</span> df2, <span class="at">p_value =</span> <span class="fu">signif</span>(p_dua, <span class="dv">4</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="at">F_kritis_atas =</span> <span class="fu">round</span>(<span class="fu">qf</span>(<span class="fl">0.975</span>, df1, df2), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            F           df1           df2       p_value F_kritis_atas 
+      2.78200      20.00000      15.00000       0.04803       2.75600 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var.test</span>(mesin_A, mesin_B)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    F test to compare two variances
+
+data:  mesin_A and mesin_B
+F = 2.7816, num df = 20, denom df = 15, p-value = 0.04803
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+ 1.009341 7.157439
+sample estimates:
+ratio of variances 
+          2.781645 </code></pre>
+</div>
+</div>
+<p><strong>Kesimpulan:</strong> varians mesin A sekitar 2,8 kali varians mesin B (<span class="math inline">\(p = 0{,}048\)</span>). Pada taraf 5%, konsistensi kedua mesin berbeda secara signifikan; mesin B lebih konsisten.</p>
+<blockquote class="blockquote">
+<p><strong>Peringatan:</strong> uji <span class="math inline">\(F\)</span> untuk dua varians <strong>sangat peka</strong> terhadap penyimpangan normalitas. Untuk memilih antara uji <span class="math inline">\(t\)</span> <em>pooled</em> dan Welch, jangan mengandalkan uji <span class="math inline">\(F\)</span>, cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi <span class="math inline">\(F\)</span> justru ada di <strong>ANOVA.</strong></p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="logika-one-way-anova" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</h2>
+<section id="hipotesis" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</h3>
+<p>Untuk <span class="math inline">\(k\)</span> kelompok (satu faktor dengan <span class="math inline">\(k\)</span> taraf):</p>
+<p><span class="math display">\[H_0: \mu_1 = \mu_2 = \cdots = \mu_k\]</span></p>
+<p><span class="math display">\[H_1: \text{setidaknya satu } \mu_j \text{ berbeda}\]</span></p>
+<p><span class="math inline">\(H_1\)</span> <strong>bukan</strong> “semua mean berbeda”. Menolak <span class="math inline">\(H_0\)</span> hanya berarti ada perbedaan <strong>di suatu tempat;</strong> uji lanjut (<em>post-hoc</em>) diperlukan untuk menunjukkan <strong>di mana.</strong></p>
+</section>
+<section id="antarkelompok-vs-dalam-kelompok" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="antarkelompok-vs-dalam-kelompok"><span class="header-section-number">9.3.2</span> Antarkelompok vs Dalam Kelompok</h3>
+<p>Perhatikan dua skenario dengan mean kelompok yang <strong>sama persis:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1203</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>mean_kel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">60</span>, <span class="at">B =</span> <span class="dv">65</span>, <span class="at">C =</span> <span class="dv">70</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>buat <span class="ot">&lt;-</span> <span class="cf">function</span>(sd) {</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(mean_kel, <span class="cf">function</span>(m) { z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">15</span>); m <span class="sc">+</span> sd <span class="sc">*</span> (z <span class="sc">-</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(z)) <span class="sc">/</span> <span class="fu">sd</span>(z) }))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">y =</span> y, <span class="at">g =</span> <span class="fu">rep</span>(<span class="fu">names</span>(mean_kel), <span class="at">each =</span> <span class="dv">15</span>))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>sken1 <span class="ot">&lt;-</span> <span class="fu">buat</span>(<span class="at">sd =</span> <span class="dv">2</span>); sken2 <span class="ot">&lt;-</span> <span class="fu">buat</span>(<span class="at">sd =</span> <span class="dv">9</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (sk <span class="cf">in</span> <span class="fu">list</span>(<span class="fu">list</span>(sken1, <span class="st">"Skenario 1: sebaran dalam kecil"</span>), <span class="fu">list</span>(sken2,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="st">"Skenario 2: sebaran dalam besar"</span>))) {</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(y <span class="sc">~</span> g, <span class="at">data =</span> sk[[<span class="dv">1</span>]], <span class="at">vertical =</span> <span class="cn">TRUE</span>, <span class="at">method =</span> <span class="st">"jitter"</span>, <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#4C72B0"</span>, <span class="st">"#DD8452"</span>, <span class="st">"#55A868"</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">95</span>), <span class="at">main =</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>sk[[<span class="dv">2</span>]], <span class="at">ylab =</span> <span class="st">"Nilai"</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, mean_kel, <span class="at">pch =</span> <span class="st">"-"</span>, <span class="at">cex =</span> <span class="dv">4</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">Skenario_1 =</span> sken1, <span class="at">Skenario_2 =</span> sken2), <span class="cf">function</span>(d)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(<span class="fu">aov</span>(y <span class="sc">~</span> g, <span class="at">data =</span> d))[[<span class="dv">1</span>]][<span class="dv">1</span>, <span class="fu">c</span>(<span class="st">"F value"</span>, <span class="st">"Pr(&gt;F)"</span>)], <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Skenario_1 Skenario_2
+F value 93.75      4.6296    
+Pr(&gt;F)  0          0.0152    </code></pre>
+</div>
+</div>
+<p>Selisih mean antarkelompok identik (60, 65, 70), tetapi:</p>
+<ul>
+<li>Pada <strong>skenario 1</strong>, data di dalam tiap kelompok rapat, sehingga perbedaan mean <strong>menonjol</strong> jelas.</li>
+<li>Pada <strong>skenario 2</strong>, data di dalam kelompok menyebar lebar dan saling tumpang tindih, sehingga perbedaan mean <strong>tenggelam</strong> oleh variasi acak.</li>
+</ul>
+<p>ANOVA memformalkan intuisi ini:</p>
+<p><span class="math display">\[F = \frac{\text{variasi antarkelompok (sinyal)}}{\text{variasi dalam kelompok (derau)}}\]</span></p>
+<p>Jika <span class="math inline">\(H_0\)</span> benar, keduanya menaksir varians yang sama sehingga <span class="math inline">\(F \approx 1\)</span>. Nilai <span class="math inline">\(F\)</span> yang jauh lebih besar dari 1 menjadi bukti melawan <span class="math inline">\(H_0\)</span>.</p>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="dekomposisi-variasi" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</h2>
+<section id="rumus" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">9.4.1</span> Rumus</h3>
+<p>Notasi: <span class="math inline">\(k\)</span> kelompok, <span class="math inline">\(n_j\)</span> observasi di kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(N = \sum_j n_j\)</span>, <span class="math inline">\(\bar{y}_j\)</span> = mean kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(\bar{y}\)</span> = mean keseluruhan (<em>grand mean</em>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Komponen</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Arti</th>
+<th style="text-align: left;">df</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>SST</strong> (total)</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_j \sum_i (y_{ij} - \bar{y})^2\)</span></td>
+<td style="text-align: left;">Variasi seluruh data terhadap <em>grand mean</em></td>
+<td style="text-align: left;"><span class="math inline">\(N-1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>SSB</strong> (<em>between</em>)</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_j n_j (\bar{y}_j - \bar{y})^2\)</span></td>
+<td style="text-align: left;">Variasi mean kelompok terhadap <em>grand mean</em></td>
+<td style="text-align: left;"><span class="math inline">\(k-1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SSW</strong> (<em>within</em>, SSE)</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_j \sum_i (y_{ij} - \bar{y}_j)^2\)</span></td>
+<td style="text-align: left;">Variasi data terhadap mean kelompoknya sendiri</td>
+<td style="text-align: left;"><span class="math inline">\(N-k\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\text{SST} = \text{SSB} + \text{SSW} \qquad\qquad \text{df}_T = \text{df}_B + \text{df}_W\]</span></p>
+</section>
+<section id="perhitungan-manual-tiga-metode-belajar" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">9.4.2</span> Perhitungan Manual: Tiga Metode Belajar</h3>
+<p>Lima belas mahasiswa diacak ke tiga metode belajar (masing-masing 5 orang), lalu mengikuti tes yang sama.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>metode <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">metode =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Ceramah"</span>, <span class="st">"Diskusi"</span>, <span class="st">"Proyek"</span>), <span class="at">each =</span> <span class="dv">5</span>)),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">skor =</span> <span class="fu">c</span>(<span class="dv">68</span>, <span class="dv">72</span>, <span class="dv">65</span>, <span class="dv">70</span>, <span class="dv">75</span>, <span class="co"># Ceramah</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="dv">74</span>, <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">72</span>, <span class="dv">76</span>, <span class="co"># Diskusi</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="dv">82</span>, <span class="dv">79</span>, <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">81</span>) <span class="co"># Proyek</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(metode<span class="sc">$</span>skor, metode<span class="sc">$</span>metode, <span class="cf">function</span>(v) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v), <span class="at">Mean =</span> <span class="fu">mean</span>(v), SD</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="ot">=</span> <span class="fu">round</span>(<span class="fu">sd</span>(v), <span class="dv">3</span>)))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$Ceramah
+     n   Mean     SD 
+ 5.000 70.000  3.808 
+
+$Diskusi
+     n   Mean     SD 
+ 5.000 76.000  3.162 
+
+$Proyek
+     n   Mean     SD 
+ 5.000 83.000  3.536 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> metode<span class="sc">$</span>skor; g <span class="ot">&lt;-</span> metode<span class="sc">$</span>metode</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>grand <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>mean_g <span class="ot">&lt;-</span> <span class="fu">tapply</span>(y, g, mean); n_g <span class="ot">&lt;-</span> <span class="fu">tapply</span>(y, g, length)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>SST <span class="ot">&lt;-</span> <span class="fu">sum</span>((y <span class="sc">-</span> grand)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>SSB <span class="ot">&lt;-</span> <span class="fu">sum</span>(n_g <span class="sc">*</span> (mean_g <span class="sc">-</span> grand)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>SSW <span class="ot">&lt;-</span> <span class="fu">sum</span>((y <span class="sc">-</span> mean_g[g])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Grand_mean =</span> grand, <span class="at">SST =</span> SST, <span class="at">SSB =</span> SSB, <span class="at">SSW =</span> SSW, <span class="at">SSB_plus_SSW =</span> SSB <span class="sc">+</span> SSW)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Grand_mean          SST          SSB          SSW SSB_plus_SSW 
+    76.33333    571.33333    423.33333    148.00000    571.33333 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">Metode =</span> <span class="fu">names</span>(mean_g), <span class="at">n =</span> <span class="fu">as.numeric</span>(n_g), <span class="at">Mean =</span> <span class="fu">as.numeric</span>(mean_g),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">Deviasi_ke_grand =</span> <span class="fu">as.numeric</span>(mean_g <span class="sc">-</span> grand),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="at">Kontribusi_SSB =</span> <span class="fu">as.numeric</span>(n_g <span class="sc">*</span> (mean_g <span class="sc">-</span> grand)<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="at">Kontribusi_SSW =</span> <span class="fu">as.numeric</span>(<span class="fu">tapply</span>((y <span class="sc">-</span> mean_g[g])<span class="sc">^</span><span class="dv">2</span>, g, sum))</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>), <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">caption =</span> <span class="st">"Table 3: Tabel bantu dekomposisi variasi"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 3: Tabel bantu dekomposisi variasi</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metode</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Deviasi_ke_grand</th>
+<th style="text-align: right;">Kontribusi_SSB</th>
+<th style="text-align: right;">Kontribusi_SSW</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ceramah</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">-6.33</td>
+<td style="text-align: right;">200.56</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diskusi</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">-0.33</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proyek</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">6.67</td>
+<td style="text-align: right;">222.22</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="tabel-anova" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="tabel-anova"><span class="header-section-number">9.5</span> Tabel ANOVA</h2>
+<section id="menyusun-tabel" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="menyusun-tabel"><span class="header-section-number">9.5.1</span> Menyusun Tabel</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 27%">
+<col style="width: 11%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sumber</th>
+<th style="text-align: left;">SS</th>
+<th style="text-align: left;">df</th>
+<th style="text-align: left;">MS = SS/df</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(p\)</span>-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Antarkelompok</td>
+<td style="text-align: left;">SSB</td>
+<td style="text-align: left;"><span class="math inline">\(k-1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\text{MSB} = \dfrac{\text{SSB}}{k-1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\text{MSB}}{\text{MSW}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P(F_{k-1,\,N-k} \geq F)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dalam kelompok</td>
+<td style="text-align: left;">SSW</td>
+<td style="text-align: left;"><span class="math inline">\(N-k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\text{MSW} = \dfrac{\text{SSW}}{N-k}\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">SST</td>
+<td style="text-align: left;"><span class="math inline">\(N-1\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>MSW adalah taksiran gabungan varians dalam kelompok (perluasan <span class="math inline">\(s_p^2\)</span> dari uji <span class="math inline">\(t\)</span> <em>pooled</em>), sedangkan MSB menaksir varians yang sama <strong>hanya jika <span class="math inline">\(H_0\)</span> benar.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>k_g <span class="ot">&lt;-</span> <span class="fu">nlevels</span>(g); N_g <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>dfB <span class="ot">&lt;-</span> k_g <span class="sc">-</span> <span class="dv">1</span>; dfW <span class="ot">&lt;-</span> N_g <span class="sc">-</span> k_g</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>MSB <span class="ot">&lt;-</span> SSB <span class="sc">/</span> dfB; MSW <span class="ot">&lt;-</span> SSW <span class="sc">/</span> dfW</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>F_anova <span class="ot">&lt;-</span> MSB <span class="sc">/</span> MSW</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>p_anova <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pf</span>(F_anova, dfB, dfW)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>tabel_anova <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="at">Sumber =</span> <span class="fu">c</span>(<span class="st">"Antarkelompok (metode)"</span>, <span class="st">"Dalam kelompok (residual)"</span>, <span class="st">"Total"</span>),</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="at">SS =</span> <span class="fu">c</span>(SSB, SSW, SST), <span class="at">df =</span> <span class="fu">c</span>(dfB, dfW, N_g <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="at">MS =</span> <span class="fu">c</span>(MSB, MSW, <span class="cn">NA</span>), <span class="at">F =</span> <span class="fu">c</span>(F_anova, <span class="cn">NA</span>, <span class="cn">NA</span>), <span class="at">p_value =</span> <span class="fu">c</span>(p_anova, <span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabel_anova, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">caption =</span> <span class="st">"Table 5: Tabel ANOVA (perhitungan manual)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 5: Tabel ANOVA (perhitungan manual)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sumber</th>
+<th style="text-align: right;">SS</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: right;">MS</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Antarkelompok (metode)</td>
+<td style="text-align: right;">423.3333</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">211.6667</td>
+<td style="text-align: right;">17.1622</td>
+<td style="text-align: right;">3e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dalam kelompok (residual)</td>
+<td style="text-align: right;">148.0000</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12.3333</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">571.3333</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qf</span>(<span class="fl">0.95</span>, dfB, dfW) <span class="co"># F kritis pada alpha = 0,05</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.885294</code></pre>
+</div>
+</div>
+</section>
+<section id="dengan-aov" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="dengan-aov"><span class="header-section-number">9.5.2</span> Dengan aov()</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>model_metode <span class="ot">&lt;-</span> <span class="fu">aov</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_metode)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+metode       2  423.3  211.67   17.16 0.000302 ***
+Residuals   12  148.0   12.33                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>Hasilnya identik dengan perhitungan manual. <span class="math inline">\(F = 17{,}16\)</span> jauh melebihi <span class="math inline">\(F\)</span> kritis <span class="math inline">\(3{,}89\)</span>, dan <span class="math inline">\(p\)</span>-value <span class="math inline">\(= 3{,}02 \times 10^{-4}\)</span>, sehingga <span class="math inline">\(H_0\)</span> <strong>ditolak:</strong> setidaknya satu metode belajar menghasilkan rata-rata skor yang berbeda.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, dfB, dfW), <span class="dv">0</span>, <span class="fu">max</span>(<span class="dv">15</span>, F_anova <span class="sc">+</span> <span class="dv">2</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"F"</span>, <span class="at">ylab =</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="st">"Kepadatan"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"F("</span>, dfB, <span class="st">", "</span>, dfW, <span class="st">"): F hitung = "</span>, <span class="fu">round</span>(F_anova, <span class="dv">2</span>)))</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, dfB, dfW), <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> F_anova, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"firebrick"</span>,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="st">"#4C72B0"</span>),</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"F kritis (alpha = 0,05)"</span>, <span class="st">"F hitung"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Hubungan dengan uji <span class="math inline">\(t\)</span>.</strong> Untuk <strong>dua</strong> kelompok, One-Way ANOVA setara dengan uji <span class="math inline">\(t\)</span> <em>pooled</em> dua arah: <span class="math inline">\(F = t^2\)</span> dan <span class="math inline">\(p\)</span>-value-nya sama persis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>dua <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(metode, metode <span class="sc">!=</span> <span class="st">"Proyek"</span>))</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t_kuadrat =</span> <span class="fu">unname</span>(<span class="fu">t.test</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> dua, <span class="at">var.equal =</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="cn">TRUE</span>)<span class="sc">$</span>statistic<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="at">F =</span> <span class="fu">summary</span>(<span class="fu">aov</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> dua))[[<span class="dv">1</span>]][[<span class="st">"F value"</span>]][<span class="dv">1</span>])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>t_kuadrat         F 
+ 7.346939  7.346939 </code></pre>
+</div>
+</div>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="asumsi-dan-alternatif" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="asumsi-dan-alternatif"><span class="header-section-number">9.6</span> Asumsi dan Alternatif</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Asumsi</th>
+<th style="text-align: left;">Cara memeriksa</th>
+<th style="text-align: left;">Jika dilanggar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Independensi</strong> observasi</td>
+<td style="text-align: left;">Desain studi (pengacakan)</td>
+<td style="text-align: left;">Tidak dapat diperbaiki dengan statistik; perbaiki desain</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Normalitas residual</strong> di tiap kelompok</td>
+<td style="text-align: left;">QQ-plot residual</td>
+<td style="text-align: left;">ANOVA cukup tahan bila <span class="math inline">\(n\)</span> per kelompok sedang–besar dan seimbang; pertimbangkan transformasi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kesamaan varians</strong> antarkelompok</td>
+<td style="text-align: left;">Rasio SD terbesar/terkecil (<span class="math inline">\(&lt; 2\)</span> aman); <code>bartlett.test()</code></td>
+<td style="text-align: left;">Gunakan <strong>Welch ANOVA</strong> (<code>oneway.test()</code>) atau transformasi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Residual</strong> adalah selisih setiap observasi dengan mean kelompoknya: <span class="math inline">\(e_{ij} = y_{ij} - \bar{y}_j\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">residuals</span>(model_metode)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(res, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">main =</span> <span class="st">"QQ-plot residual"</span>); <span class="fu">qqline</span>(res, col</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="ot">=</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(model_metode), res, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">xlab =</span> <span class="st">"Mean kelompok</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="st">(fitted)"</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="st">"Residual"</span>, <span class="at">main =</span> <span class="st">"Residual vs fitted"</span>)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>sd_g <span class="ot">&lt;-</span> <span class="fu">tapply</span>(metode<span class="sc">$</span>skor, metode<span class="sc">$</span>metode, sd)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Rasio_SD_maks_min =</span> <span class="fu">round</span>(<span class="fu">max</span>(sd_g) <span class="sc">/</span> <span class="fu">min</span>(sd_g), <span class="dv">2</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rasio_SD_maks_min 
+              1.2 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bartlett.test</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Bartlett test of homogeneity of variances
+
+data:  skor by metode
+Bartlett's K-squared = 0.12404, df = 2, p-value = 0.9399</code></pre>
+</div>
+</div>
+<p>Titik <span class="math inline">\(QQ-plot\)</span> mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio SD di bawah 2 asumsi terpenuhi secara wajar.</p>
+<section id="welch-anova" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="welch-anova"><span class="header-section-number">9.6.1</span> Welch ANOVA</h3>
+<p>Seperti uji <span class="math inline">\(t\)</span> <span class="math inline">\(Welch\)</span>, <strong><span class="math inline">\(Welch\)</span> <span class="math inline">\(ANOVA\)</span></strong> tidak mengasumsikan varians sama:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode) <span class="co"># Welch (var.equal = FALSE)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  skor and metode
+F = 14.571, num df = 2.0000, denom df = 7.9524, p-value = 0.002191</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode, <span class="at">var.equal =</span> <span class="cn">TRUE</span>) <span class="co"># sama dengan aov()</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means
+
+data:  skor and metode
+F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
+</div>
+</div>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="besar-efek-dan-uji-lanjut" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="besar-efek-dan-uji-lanjut"><span class="header-section-number">9.7</span> Besar Efek dan Uji Lanjut</h2>
+<section id="eta-squared-eta2" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="eta-squared-eta2"><span class="header-section-number">9.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</h3>
+<p><span class="math display">\[\eta^2 = \frac{\text{SSB}}{\text{SST}}\]</span></p>
+<p><span class="math inline">\(\eta^2\)</span> adalah proporsi variasi total yang dijelaskan oleh perbedaan kelompok. Pedoman kasar: sekitar <span class="math inline">\(0{,}01\)</span> kecil, <span class="math inline">\(0{,}06\)</span> sedang, <span class="math inline">\(0{,}14\)</span> atau lebih besar.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(SSB <span class="sc">/</span> SST, <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.741</code></pre>
+</div>
+</div>
+<p>Sekitar 74% variasi skor tes dijelaskan oleh metode belajar.</p>
+</section>
+<section id="tukey-hsd-honestly-significant-difference" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.7.2</span> Tukey HSD (Honestly Significant Difference)</h3>
+<p>Setelah ANOVA menolak <span class="math inline">\(H_0\)</span>, Tukey HSD membandingkan <strong>semua pasangan</strong> mean sambil menjaga peluang kesalahan Tipe I <strong>keseluruhan</strong> (<em>familywise</em>) tetap di <span class="math inline">\(\alpha\)</span>. Hasilnya berupa selisih mean, selang kepercayaan simultan, dan <span class="math inline">\(p\)</span>-value yang sudah disesuaikan.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>tukey_metode <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model_metode, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>tukey_metode</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = skor ~ metode, data = metode)
+
+$metode
+                diff        lwr      upr     p adj
+Diskusi-Ceramah    6 0.07437914 11.92562 0.0471380
+Proyek-Ceramah    13 7.07437914 18.92562 0.0002131
+Proyek-Diskusi     7 1.07437914 12.92562 0.0211259</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(tukey_metode, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Membaca hasil:</strong> pasangan yang selang kepercayaannya <strong>tidak memuat nol</strong> (dan <span class="math inline">\(p\)</span> adj <span class="math inline">\(\leq 0{,}05\)</span>) berbeda secara signifikan. Pada data ini, pasangan yang berbeda signifikan: Diskusi-Ceramah, Proyek-Ceramah, Proyek-Diskusi, artinya ketiga metode berbeda satu sama lain, dengan metode Proyek tertinggi.</p>
+<blockquote class="blockquote">
+<p><strong>Urutan kerja yang benar:</strong> ANOVA dahulu; jika <span class="math inline">\(H_0\)</span> ditolak, baru uji lanjut. Melakukan uji lanjut ketika ANOVA tidak signifikan, lalu melaporkan satu pasangan yang “signifikan”, adalah bentuk <em>p-hacking</em>.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-pakan-anak-ayam-chickwts"><span class="header-section-number">9.8</span> Studi Kasus Komprehensif: Pakan Anak Ayam (chickwts)</h2>
+<p><strong>Konteks:</strong> Seorang peternak ingin mengetahui apakah jenis pakan memengaruhi berat anak ayam umur 6 minggu, dan pakan mana yang sebaiknya dipilih. Data: 71 anak ayam yang diacak ke 6 jenis pakan.</p>
+<section id="langkah-1-eksplorasi" class="level3" data-number="9.8.1">
+<h3 data-number="9.8.1" class="anchored" data-anchor-id="langkah-1-eksplorasi"><span class="header-section-number">9.8.1</span> Langkah 1: Eksplorasi</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>ck <span class="ot">&lt;-</span> chickwts</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>ck<span class="sc">$</span>feed <span class="ot">&lt;-</span> <span class="fu">reorder</span>(ck<span class="sc">$</span>feed, ck<span class="sc">$</span>weight, <span class="at">FUN =</span> median)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">do.call</span>(rbind, <span class="fu">tapply</span>(ck<span class="sc">$</span>weight, ck<span class="sc">$</span>feed, <span class="cf">function</span>(v)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v), <span class="at">Mean =</span> <span class="fu">mean</span>(v), <span class="at">SD =</span> <span class="fu">sd</span>(v)), <span class="dv">1</span>))), <span class="at">caption =</span> <span class="st">"Table 7: Berat per</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="st">pakan (gram)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 7: Berat per pakan (gram)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">SD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">horsebean</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">160.2</td>
+<td style="text-align: right;">38.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">linseed</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">218.8</td>
+<td style="text-align: right;">52.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">soybean</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">246.4</td>
+<td style="text-align: right;">54.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">meatmeal</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">276.9</td>
+<td style="text-align: right;">64.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sunflower</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">328.9</td>
+<td style="text-align: right;">48.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">casein</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">323.6</td>
+<td style="text-align: right;">64.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> ck, <span class="at">col =</span> <span class="st">"#c6dbef"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="st">"Berat (gram)"</span>,</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Berat Anak Ayam per Jenis Pakan"</span>)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> ck, <span class="at">vertical =</span> <span class="cn">TRUE</span>, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">method =</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="st">"jitter"</span>,</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="langkah-2-hipotesis-dan-anova" class="level3" data-number="9.8.2">
+<h3 data-number="9.8.2" class="anchored" data-anchor-id="langkah-2-hipotesis-dan-anova"><span class="header-section-number">9.8.2</span> Langkah 2: Hipotesis dan ANOVA</h3>
+<p><span class="math inline">\(H_0\)</span>: rata-rata berat sama untuk keenam pakan; <span class="math inline">\(H_1\)</span>: setidaknya satu pakan berbeda; <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>model_ck <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> ck)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_ck)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+feed         5 231129   46226   15.37 5.94e-10 ***
+Residuals   65 195556    3009                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>ss_ck <span class="ot">&lt;-</span> <span class="fu">summary</span>(model_ck)[[<span class="dv">1</span>]][[<span class="st">"Sum Sq"</span>]]</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">eta_kuadrat =</span> <span class="fu">round</span>(ss_ck[<span class="dv">1</span>] <span class="sc">/</span> <span class="fu">sum</span>(ss_ck), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>eta_kuadrat 
+      0.542 </code></pre>
+</div>
+</div>
+</section>
+<section id="langkah-3-asumsi" class="level3" data-number="9.8.3">
+<h3 data-number="9.8.3" class="anchored" data-anchor-id="langkah-3-asumsi"><span class="header-section-number">9.8.3</span> Langkah 3: Asumsi</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(model_ck), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">main =</span> <span class="st">"QQ-plot residual"</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">residuals</span>(model_ck), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(model_ck), <span class="fu">residuals</span>(model_ck), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>,</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="at">xlab =</span> <span class="st">"Fitted"</span>, <span class="at">ylab =</span> <span class="st">"Residual"</span>, <span class="at">main =</span> <span class="st">"Residual vs fitted"</span>); <span class="fu">abline</span>(<span class="at">h =</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>sd_ck <span class="ot">&lt;-</span> <span class="fu">tapply</span>(ck<span class="sc">$</span>weight, ck<span class="sc">$</span>feed, sd)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(sd_ck) <span class="sc">/</span> <span class="fu">min</span>(sd_ck), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.68</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> ck) <span class="co"># pembanding yang tidak mengasumsikan varians sama</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  weight and feed
+F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
+</div>
+</div>
+</section>
+<section id="langkah-4-tukey-hsd" class="level3" data-number="9.8.4">
+<h3 data-number="9.8.4" class="anchored" data-anchor-id="langkah-4-tukey-hsd"><span class="header-section-number">9.8.4</span> Langkah 4: Tukey HSD</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>tk <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model_ck)</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>tk_tab <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(tk<span class="sc">$</span>feed)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>tk_tab<span class="sc">$</span>signifikan <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(tk_tab<span class="sc">$</span><span class="st">`</span><span class="at">p adj</span><span class="st">`</span> <span class="sc">&lt;=</span> <span class="fl">0.05</span>, <span class="st">"Ya"</span>, <span class="st">"Tidak"</span>)</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">round</span>(tk_tab[<span class="fu">order</span>(tk_tab<span class="sc">$</span><span class="st">`</span><span class="at">p adj</span><span class="st">`</span>), <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>), <span class="at">caption =</span> <span class="st">"Table 8: Tukey HSD: semua pasangan pakan"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 8: Tukey HSD: semua pasangan pakan</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">diff</th>
+<th style="text-align: right;">lwr</th>
+<th style="text-align: right;">upr</th>
+<th style="text-align: right;">p adj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sunflower-horsebean</td>
+<td style="text-align: right;">168.717</td>
+<td style="text-align: right;">99.753</td>
+<td style="text-align: right;">237.680</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">casein-horsebean</td>
+<td style="text-align: right;">163.383</td>
+<td style="text-align: right;">94.420</td>
+<td style="text-align: right;">232.347</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sunflower-linseed</td>
+<td style="text-align: right;">110.167</td>
+<td style="text-align: right;">44.413</td>
+<td style="text-align: right;">175.921</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">meatmeal-horsebean</td>
+<td style="text-align: right;">116.709</td>
+<td style="text-align: right;">46.335</td>
+<td style="text-align: right;">187.083</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">casein-linseed</td>
+<td style="text-align: right;">104.833</td>
+<td style="text-align: right;">39.079</td>
+<td style="text-align: right;">170.587</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sunflower-soybean</td>
+<td style="text-align: right;">82.488</td>
+<td style="text-align: right;">19.126</td>
+<td style="text-align: right;">145.850</td>
+<td style="text-align: right;">0.004</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">soybean-horsebean</td>
+<td style="text-align: right;">86.229</td>
+<td style="text-align: right;">19.542</td>
+<td style="text-align: right;">152.915</td>
+<td style="text-align: right;">0.004</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">casein-soybean</td>
+<td style="text-align: right;">77.155</td>
+<td style="text-align: right;">13.792</td>
+<td style="text-align: right;">140.517</td>
+<td style="text-align: right;">0.008</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">meatmeal-linseed</td>
+<td style="text-align: right;">58.159</td>
+<td style="text-align: right;">-9.073</td>
+<td style="text-align: right;">125.391</td>
+<td style="text-align: right;">0.128</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">linseed-horsebean</td>
+<td style="text-align: right;">58.550</td>
+<td style="text-align: right;">-10.414</td>
+<td style="text-align: right;">127.514</td>
+<td style="text-align: right;">0.141</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sunflower-meatmeal</td>
+<td style="text-align: right;">52.008</td>
+<td style="text-align: right;">-15.224</td>
+<td style="text-align: right;">119.240</td>
+<td style="text-align: right;">0.221</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">casein-meatmeal</td>
+<td style="text-align: right;">46.674</td>
+<td style="text-align: right;">-20.558</td>
+<td style="text-align: right;">113.906</td>
+<td style="text-align: right;">0.332</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">meatmeal-soybean</td>
+<td style="text-align: right;">30.481</td>
+<td style="text-align: right;">-34.414</td>
+<td style="text-align: right;">95.375</td>
+<td style="text-align: right;">0.739</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">soybean-linseed</td>
+<td style="text-align: right;">27.679</td>
+<td style="text-align: right;">-35.684</td>
+<td style="text-align: right;">91.041</td>
+<td style="text-align: right;">0.793</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">casein-sunflower</td>
+<td style="text-align: right;">-5.333</td>
+<td style="text-align: right;">-71.087</td>
+<td style="text-align: right;">60.421</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">2</span>)); <span class="fu">plot</span>(tk, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">cex.axis =</span> <span class="fl">0.7</span>); <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>,</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="9.8.5">
+<h3 data-number="9.8.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.8.5</span> Pertanyaan Diskusi dan Jawaban</h3>
+<ol type="1">
+<li><p><strong>Apakah jenis pakan berpengaruh terhadap berat?</strong></p>
+<p>Ya. <span class="math inline">\(F(5, 65) = 15{,}36\)</span>, <span class="math inline">\(p &lt; 0{,}001\)</span>, dengan <span class="math inline">\(\eta^2 = 0{,}54\)</span>, sekitar 54% variasi berat dijelaskan oleh jenis pakan (efek besar). Welch ANOVA memberikan kesimpulan yang sama.</p></li>
+<li><p><strong>Apakah asumsi terpenuhi?</strong></p>
+<p>Residual kira-kira normal dan rasio SD terbesar/terkecil sekitar <span class="math inline">\(1{,}7\)</span> (di bawah 2). Ukuran kelompok hampir seimbang (10–14). ANOVA klasik layak dipakai.</p></li>
+<li><p><strong>Pakan mana yang sebaiknya dipilih?</strong></p>
+<p>Casein dan sunflower menghasilkan berat tertinggi dan <strong>tidak berbeda signifikan</strong> satu sama lain (<span class="math inline">\(p\)</span> adj <span class="math inline">\(= 1\)</span>). Keduanya berbeda signifikan dari horsebean. Keputusan antara casein dan sunflower dapat didasarkan pada <strong>harga</strong> dan ketersediaan, karena data tidak menunjukkan perbedaan berat yang meyakinkan.</p></li>
+<li><p><strong>Mengapa tidak cukup melaporkan “ANOVA signifikan”?</strong></p>
+<p>Karena ANOVA hanya menyatakan “ada perbedaan di suatu tempat”. Keputusan praktis (pakan mana yang dipilih) membutuhkan uji lanjut dan besar selisih beserta selang kepercayaannya.</p></li>
+</ol>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="latihan-mandiri" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">9.9</span> Latihan Mandiri</h2>
+<section id="latihan-utama-plantgrowth" class="level3" data-number="9.9.1">
+<h3 data-number="9.9.1" class="anchored" data-anchor-id="latihan-utama-plantgrowth"><span class="header-section-number">9.9.1</span> Latihan Utama: PlantGrowth</h3>
+<p>Dataset <code>PlantGrowth</code> berisi berat kering (<code>weight</code>) 30 tanaman dari tiga kelompok: kontrol (<code>ctrl</code>) dan dua perlakuan (<code>trt1</code>, <code>trt2</code>).</p>
+<section id="tugas-1-ringkasan-dan-visualisasi-per-kelompok" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-1-ringkasan-dan-visualisasi-per-kelompok">Tugas 1: Ringkasan dan visualisasi per kelompok</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(PlantGrowth<span class="sc">$</span>weight, PlantGrowth<span class="sc">$</span>group, <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v),</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="at">Mean =</span> <span class="fu">mean</span>(v), <span class="at">SD =</span> <span class="fu">sd</span>(v)), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ctrl
+     n   Mean     SD 
+10.000  5.032  0.583 
+
+$trt1
+     n   Mean     SD 
+10.000  4.661  0.794 
+
+$trt2
+     n   Mean     SD 
+10.000  5.526  0.443 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> PlantGrowth, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey80"</span>, <span class="st">"#fdae6b"</span>,</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="st">"#a1d99b"</span>),</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="st">"Berat kering"</span>, <span class="at">main =</span> <span class="st">"PlantGrowth"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-36-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual">Tugas 2: Hitung SSB, SSW, SST, dan F secara manual</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>yp <span class="ot">&lt;-</span> PlantGrowth<span class="sc">$</span>weight; gp <span class="ot">&lt;-</span> PlantGrowth<span class="sc">$</span>group</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">tapply</span>(yp, gp, mean); np <span class="ot">&lt;-</span> <span class="fu">tapply</span>(yp, gp, length); gm <span class="ot">&lt;-</span> <span class="fu">mean</span>(yp)</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>SSBp <span class="ot">&lt;-</span> <span class="fu">sum</span>(np <span class="sc">*</span> (mp <span class="sc">-</span> gm)<span class="sc">^</span><span class="dv">2</span>); SSWp <span class="ot">&lt;-</span> <span class="fu">sum</span>((yp <span class="sc">-</span> mp[gp])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>Fp <span class="ot">&lt;-</span> (SSBp <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> (SSWp <span class="sc">/</span> <span class="dv">27</span>)</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">SSB =</span> SSBp, <span class="at">SSW =</span> SSWp, <span class="at">SST =</span> SSBp <span class="sc">+</span> SSWp, <span class="at">F =</span> Fp, <span class="at">p =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pf</span>(Fp, <span class="dv">2</span>, <span class="dv">27</span>)),</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a><span class="dv">4</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    SSB     SSW     SST       F       p 
+ 3.7663 10.4921 14.2584  4.8461  0.0159 </code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi">Tugas 3: Periksa dengan aov() dan periksa asumsi</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>model_pg <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> PlantGrowth)</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_pg)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)  
+group        2  3.766  1.8832   4.846 0.0159 *
+Residuals   27 10.492  0.3886                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(<span class="fu">tapply</span>(yp, gp, sd)) <span class="sc">/</span> <span class="fu">min</span>(<span class="fu">tapply</span>(yp, gp, sd)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.79</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-4-uji-lanjut-tukey-hsd" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-4-uji-lanjut-tukey-hsd">Tugas 4: Uji lanjut Tukey HSD</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(model_pg)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = weight ~ group, data = PlantGrowth)
+
+$group
+            diff        lwr       upr     p adj
+trt1-ctrl -0.371 -1.0622161 0.3202161 0.3908711
+trt2-ctrl  0.494 -0.1972161 1.1852161 0.1979960
+trt2-trt1  0.865  0.1737839 1.5562161 0.0120064</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-5-tuliskan-kesimpulan" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-5-tuliskan-kesimpulan">Tugas 5: Tuliskan kesimpulan</h4>
+<p><strong>Jawaban:</strong> ANOVA menunjukkan perbedaan rata-rata berat antarkelompok, <span class="math inline">\(F(2, 27) = 4{,}85\)</span>, <span class="math inline">\(p = 0{,}0159\)</span>, <span class="math inline">\(\eta^2 = 0{,}26\)</span>. Tukey HSD menunjukkan perbedaan signifikan hanya antara <strong>trt1</strong> dan <strong>trt2</strong> (trt2 lebih berat); tidak satu pun perlakuan berbeda signifikan dari kontrol. Artinya, belum ada bukti bahwa masing-masing perlakuan lebih baik daripada tanpa perlakuan, temuan yang tidak akan terlihat jika kita hanya berhenti pada “ANOVA signifikan”.</p>
+</section>
+<section id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi">Tugas 6 (Tantangan): InsectSprays dan pelanggaran asumsi</h4>
+<p>Dataset <code>InsectSprays</code> berisi jumlah serangga (<code>count</code>) setelah disemprot enam jenis insektisida.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>sd_is <span class="ot">&lt;-</span> <span class="fu">tapply</span>(InsectSprays<span class="sc">$</span>count, InsectSprays<span class="sc">$</span>spray, sd)</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Rasio_SD =</span> <span class="fu">max</span>(sd_is) <span class="sc">/</span> <span class="fu">min</span>(sd_is)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rasio_SD 
+    3.59 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(count <span class="sc">~</span> spray, <span class="at">data =</span> InsectSprays, <span class="at">col =</span> <span class="st">"#c6dbef"</span>, <span class="at">main =</span> <span class="st">"Skala asli"</span>)</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">sqrt</span>(count) <span class="sc">~</span> spray, <span class="at">data =</span> InsectSprays, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">main =</span> <span class="st">"Akar</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="st">kuadrat"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-12_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Rasio_SD_akar =</span> <span class="fu">max</span>(<span class="fu">tapply</span>(<span class="fu">sqrt</span>(InsectSprays<span class="sc">$</span>count), InsectSprays<span class="sc">$</span>spray,</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>sd)) <span class="sc">/</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(<span class="fu">tapply</span>(<span class="fu">sqrt</span>(InsectSprays<span class="sc">$</span>count), InsectSprays<span class="sc">$</span>spray, sd))), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rasio_SD_akar 
+         1.54 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(count <span class="sc">~</span> spray, <span class="at">data =</span> InsectSprays)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  count and spray
+F = 36.065, num df = 5.000, denom df = 30.043, p-value = 7.999e-12</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(<span class="fu">sqrt</span>(count) <span class="sc">~</span> spray, <span class="at">data =</span> InsectSprays))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)    
+spray        5  88.44  17.688    44.8 &lt;2e-16 ***
+Residuals   66  26.06   0.395                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p><strong>Jawaban:</strong> pada skala asli, rasio SD jauh di atas 2 – kelompok bermean besar juga bervarians besar (khas data hitungan). Dua solusi: <strong><span class="math inline">\(Welch\)</span> <span class="math inline">\(ANOVA\)</span></strong>, atau <strong>transformasi akar kuadrat</strong> yang menstabilkan varians. Keduanya menunjukkan perbedaan yang sangat signifikan antarjenis insektisida.</p>
+</section>
+</section>
+<section id="latihan-tambahan-self-check" class="level3" data-number="9.9.2">
+<h3 data-number="9.9.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">9.9.2</span> Latihan Tambahan (Self-Check)</h3>
+<p>Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.</p>
+<p><strong>Soal A.</strong> Lengkapi tabel ANOVA: <span class="math inline">\(k = 4\)</span> kelompok, <span class="math inline">\(N = 40\)</span>, <span class="math inline">\(\text{SSB} = 360\)</span>, <span class="math inline">\(\text{SST} = 1.260\)</span>. Hitung df, MS, <span class="math inline">\(F\)</span>, dan keputusan pada <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="co"># SSW = 1260 - 360 = 900 ; dfB = 3 ; dfW = 36 ; dfT = 39</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="co"># MSB = 120 ; MSW = 25 ; F = 4.8</span></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="dv">3</span>, <span class="dv">36</span>) <span class="co"># F kritis = 2.87 -&gt; F &gt; F kritis -&gt; tolak H0</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.866266</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pf</span>(<span class="fl">4.8</span>, <span class="dv">3</span>, <span class="dv">36</span>) <span class="co"># p = 0.0065 ; eta^2 = 360/1260 = 0.286</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.006499298</code></pre>
+</div>
+</div>
+<p><strong>Soal B.</strong> Mengapa <span class="math inline">\(H_1\)</span> pada ANOVA tidak boleh ditulis “<span class="math inline">\(\mu_1 \neq \mu_2 \neq \mu_3\)</span>”?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Karena H1 ANOVA hanya menyatakan SETIDAKNYA SATU mean berbeda. Penulisan</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a><span class="co"># "mu1 != mu2 != mu3" menyiratkan semua mean berbeda satu sama lain, padahal ANOVA</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a><span class="co"># signifikan bisa terjadi walaupun hanya satu kelompok yang berbeda dari lainnya.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Soal C.</strong> Dua sampel: <span class="math inline">\(n_1 = 13\)</span>, <span class="math inline">\(s_1 = 8{,}2\)</span>; <span class="math inline">\(n_2 = 16\)</span>, <span class="math inline">\(s_2 = 4{,}9\)</span>. Uji kesamaan varians (dua arah, <span class="math inline">\(\alpha = 0{,}05\)</span>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>F <span class="ot">&lt;-</span> <span class="fl">8.2</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fl">4.9</span><span class="sc">^</span><span class="dv">2</span>          <span class="co"># 2.80 ; df = 12 dan 15</span></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qf</span>(<span class="fl">0.975</span>, <span class="dv">12</span>, <span class="dv">15</span>)           <span class="co"># F kritis atas = 2.96</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.963282</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pf</span>(F, <span class="dv">12</span>, <span class="dv">15</span>))     <span class="co"># p = 0.063 -&gt; gagal menolak H0 pada 5%</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.06267292</code></pre>
+</div>
+</div>
+<p><strong>Soal D.</strong> Seorang peneliti membandingkan 5 kelompok. ANOVA menghasilkan <span class="math inline">\(p = 0{,}21\)</span>, tetapi ia tetap menjalankan uji <span class="math inline">\(t\)</span> untuk semua pasangan dan melaporkan satu pasangan dengan <span class="math inline">\(p = 0{,}03\)</span> sebagai “temuan penting”. Kritik praktik ini.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) ANOVA tidak menolak H0, sehingga tidak ada dasar melakukan uji lanjut.</span></span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) 10 uji t tanpa koreksi -&gt; peluang minimal satu false positive ~ 40%.</span></span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) p = 0.03 tidak signifikan setelah koreksi (Bonferroni: 0.05/10 = 0.005;</span></span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a><span class="co">#     Tukey juga akan memberikan p adj yang lebih besar). Ini p-hacking.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+</section>
+<section id="kesalahan-umum-dalam-uji-f-dan-anova" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-f-dan-anova"><span class="header-section-number">9.10</span> Kesalahan Umum dalam Uji <span class="math inline">\(F\)</span> dan ANOVA</h2>
+<ol type="1">
+<li><p><strong>Melakukan banyak uji <span class="math inline">\(t\)</span> alih-alih ANOVA</strong>, kesalahan Tipe I keseluruhan melonjak.</p></li>
+<li><p><strong>Menafsirkan ANOVA signifikan sebagai “semua mean berbeda”</strong>, yang benar: setidaknya satu berbeda.</p></li>
+<li><p><strong>Berhenti pada ANOVA tanpa uji lanjut</strong>, keputusan praktis membutuhkan informasi pasangan mana yang berbeda.</p></li>
+<li><p><strong>Melakukan uji lanjut ketika ANOVA tidak signifikan</strong>, bentuk <em>p-hacking</em>.</p></li>
+<li><p><strong>Memakai uji <span class="math inline">\(F\)</span> dua varians sebagai “gerbang” pemilihan uji <span class="math inline">\(t\)</span></strong>, uji <span class="math inline">\(F\)</span> sangat peka terhadap ketidaknormalan; gunakan Welch.</p></li>
+<li><p><strong>Mengabaikan asumsi kesamaan varians</strong> pada data hitungan atau data yang menceng, gunakan Welch ANOVA atau transformasi.</p></li>
+<li><p><strong>Memeriksa normalitas data mentah gabungan</strong> alih-alih residual per kelompok.</p></li>
+<li><p><strong>Hanya melaporkan <span class="math inline">\(p\)</span>-value</strong>, sertakan <span class="math inline">\(F\)</span>, df (dua angka), <span class="math inline">\(\eta^2\)</span>, dan selisih mean dengan CI.</p></li>
+<li><p><strong>Menyebut ANOVA pada data observasional sebagai bukti sebab-akibat</strong>, tanpa pengacakan, perbedaan kelompok bisa karena <em>confounding</em>.</p></li>
+<li><p><strong>Salah menulis derajat bebas</strong>, <span class="math inline">\(F\)</span> selalu dilaporkan dengan dua df: <span class="math inline">\(F(k-1,\, N-k)\)</span>.</p></li>
+</ol>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">9.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fungsi</th>
+<th style="text-align: left;">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>var.test(x, y)</code></td>
+<td style="text-align: left;">Uji <span class="math inline">\(F\)</span> kesamaan dua varians</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>df()</code>, <code>pf()</code>, <code>qf()</code></td>
+<td style="text-align: left;">Kepadatan, peluang, dan nilai kritis distribusi <span class="math inline">\(F\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>aov(y ~ g, data)</code></td>
+<td style="text-align: left;">One-Way ANOVA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>summary(model)</code></td>
+<td style="text-align: left;">Tabel ANOVA (Df, Sum Sq, Mean Sq, F value, Pr(&gt;F))</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>summary(model)[[1]][["F value"]]</code></td>
+<td style="text-align: left;">Mengambil nilai <span class="math inline">\(F\)</span> dari tabel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>residuals(model)</code>, <code>fitted(model)</code></td>
+<td style="text-align: left;">Residual dan nilai <em>fitted</em> (mean kelompok)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>qqnorm()</code>, <code>qqline()</code></td>
+<td style="text-align: left;">Memeriksa normalitas residual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bartlett.test(y ~ g)</code></td>
+<td style="text-align: left;">Uji kesamaan varians beberapa kelompok (peka ketidaknormalan)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>oneway.test(y ~ g)</code></td>
+<td style="text-align: left;">Welch ANOVA (tanpa asumsi varians sama)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>TukeyHSD(model)</code> / <code>plot(TukeyHSD(model))</code></td>
+<td style="text-align: left;">Uji lanjut Tukey HSD dan grafiknya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pairwise.t.test(y, g, p.adjust.method)</code></td>
+<td style="text-align: left;">Uji <span class="math inline">\(t\)</span> semua pasangan dengan/tanpa koreksi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>reorder(g, y, FUN = median)</code></td>
+<td style="text-align: left;">Mengurutkan level faktor menurut median</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>droplevels(df)</code></td>
+<td style="text-align: left;">Membuang level faktor yang tidak terpakai</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>choose(k, 2)</code></td>
+<td style="text-align: left;">Banyaknya pasangan dari <span class="math inline">\(k\)</span> kelompok</td>
+</tr>
+</tbody>
+</table>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+<section id="glosarium-istilah" class="level2" data-number="9.12">
+<h2 data-number="9.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">9.12</span> Glosarium Istilah</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Istilah</th>
+<th style="text-align: left;">Definisi Singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Distribusi <span class="math inline">\(F\)</span></strong></td>
+<td style="text-align: left;">Distribusi rasio dua varians; positif dan menjulur kanan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Uji <span class="math inline">\(F\)</span> Dua Varians</strong></td>
+<td style="text-align: left;">Uji <span class="math inline">\(H_0: \sigma_1^2 = \sigma_2^2\)</span> dengan <span class="math inline">\(F = s_1^2 / s_2^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ANOVA</strong></td>
+<td style="text-align: left;">Analisis varians untuk menguji kesamaan beberapa mean</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Faktor / Taraf</strong></td>
+<td style="text-align: left;">Variabel kategorik pengelompok / kategori-kategorinya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Grand Mean</strong></td>
+<td style="text-align: left;">Mean seluruh observasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>SST</strong></td>
+<td style="text-align: left;">Jumlah kuadrat total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SSB</strong></td>
+<td style="text-align: left;">Jumlah kuadrat antarkelompok</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>SSW (SSE)</strong></td>
+<td style="text-align: left;">Jumlah kuadrat dalam kelompok (residual)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Mean Square (MS)</strong></td>
+<td style="text-align: left;">SS dibagi derajat bebasnya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Statistik <span class="math inline">\(F\)</span> (ANOVA)</strong></td>
+<td style="text-align: left;">MSB/MSW; rasio sinyal terhadap derau</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Residual</strong></td>
+<td style="text-align: left;">Selisih observasi dengan mean kelompoknya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Welch ANOVA</strong></td>
+<td style="text-align: left;">ANOVA tanpa asumsi kesamaan varians</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Eta Squared (<span class="math inline">\(\eta^2\)</span>)</strong></td>
+<td style="text-align: left;">Proporsi variasi total yang dijelaskan oleh faktor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Post-hoc</strong></td>
+<td style="text-align: left;">Uji lanjut setelah ANOVA untuk menemukan pasangan yang berbeda</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tukey HSD</strong></td>
+<td style="text-align: left;">Uji lanjut semua pasangan dengan kendali kesalahan Tipe I keseluruhan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Familywise Error Rate</strong></td>
+<td style="text-align: left;">Peluang setidaknya satu kesalahan Tipe I dalam sekumpulan uji</td>
+</tr>
+</tbody>
+</table>
+<center>
+──────────────────────────────────────
+</center>
+</section>
+<section id="rangkuman-dan-kesimpulan" class="level2" data-number="9.13">
+<h2 data-number="9.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">9.13</span> Rangkuman dan Kesimpulan</h2>
+<ol type="1">
+<li><p><strong>Banyak uji <span class="math inline">\(t\)</span> menggelembungkan kesalahan Tipe I;</strong> ANOVA menguji kesamaan <span class="math inline">\(k\)</span> mean dengan satu uji.</p></li>
+<li><p><strong>Distribusi <span class="math inline">\(F\)</span></strong> adalah distribusi rasio dua varians. Uji <span class="math inline">\(F\)</span> dua varians ada, tetapi sangat peka terhadap ketidaknormalan.</p></li>
+<li><p><strong>ANOVA membandingkan variasi antarkelompok dengan variasi dalam kelompok:</strong> <span class="math inline">\(\text{SST} = \text{SSB} + \text{SSW}\)</span> dan <span class="math inline">\(F = \text{MSB}/\text{MSW}\)</span>.</p></li>
+<li><p><strong>Asumsi:</strong> independensi, normalitas residual, dan kesamaan varians. Jika varians berbeda, gunakan Welch ANOVA atau transformasi.</p></li>
+<li><p><strong>ANOVA signifikan hanya berarti “ada perbedaan di suatu tempat”:</strong> lanjutkan dengan <strong><span class="math inline">\(Tukey\)</span> <span class="math inline">\(HSD\)</span></strong> dan laporkan <span class="math inline">\(\eta^2\)</span> serta selisih mean dengan CI.</p></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Jembatan ke sesi berikutnya:</strong> bagaimana jika ada <strong>dua</strong> faktor sekaligus, misalnya jenis suplemen <strong>dan</strong> dosis pada <code>ToothGrowth</code>? Pertemuan 13 membahas <strong>Two-Way ANOVA</strong>, termasuk konsep <strong>interaksi:</strong> efek satu faktor yang bergantung pada taraf faktor lainnya.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
+
+  if (link.classList.contains("quarto-navigation-tool")) {
+
+    return;
+
+  }
+
+
+
+  window.tippy(link, {
+
+    content: link.href,
+
+    placement: "top",
+
+    maxWidth: 480,
+
+  });
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/bab-11.html" class="pagination-link" aria-label="Uji z dan Uji t">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji z dan Uji t</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references/referensi.html" class="pagination-link" aria-label="Referensi">
+        <span class="nav-page-text">Referensi</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/edit/main/chapters/bab-12.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/KhanzaArdelia18/template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
