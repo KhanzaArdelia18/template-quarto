@@ -1300,6 +1300,16 @@
     ]
   },
   {
+    "objectID": "chapters/bab-12.html#interpretasi-pemahaman-pribadi",
+    "href": "chapters/bab-12.html#interpretasi-pemahaman-pribadi",
+    "title": "9  Uji F dan One-Way ANOVA",
+    "section": "9.14 Interpretasi Pemahaman Pribadi",
+    "text": "9.14 Interpretasi Pemahaman Pribadi\n\nUji F digunakan untuk membandingkan varians atau tingkat penyebaran data dari dua kelompok.\nOne-Way ANOVA digunakan untuk mengetahui perbedaan rata-rata dari tiga kelompok atau lebih.\nANOVA lebih praktis daripada melakukan banyak uji t karena cukup menggunakan satu pengujian.\nANOVA membandingkan variasi antarkelompok dengan variasi di dalam kelompok.\nSebelum melakukan ANOVA, data perlu memenuhi asumsi seperti independensi, normalitas residual, dan kesamaan varians.\nJika hasil ANOVA signifikan, pengujian dapat dilanjutkan dengan Tukey HSD untuk mengetahui kelompok mana yang berbeda.\nDari materi ini, saya memahami bahwa ANOVA membantu membandingkan beberapa kelompok secara lebih efektif dan mengurangi risiko kesalahan pengujian.\n\n\n──────────────────────────────────────",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Uji F dan One-Way ANOVA</span>"
+    ]
+  },
+  {
     "objectID": "chapters/bab-13.html",
     "href": "chapters/bab-13.html",
     "title": "10  Two-Way ANOVA",
@@ -1425,6 +1435,16 @@
     "title": "10  Two-Way ANOVA",
     "section": "10.12 Rangkuman dan Kesimpulan",
     "text": "10.12 Rangkuman dan Kesimpulan\n\nTwo-Way ANOVA menganalisis dua faktor sekaligus dan menguji tiga hipotesis:** efek utama A, efek utama B, dan interaksi \\(A \\times B\\).\nInteraksi berarti efek satu faktor bergantung pada taraf faktor lain; terlihat sebagai garis tidak sejajar pada plot interaksi.\nDekomposisi: \\(SS_T = SS_A + SS_B + SS_{AB} + SS_E\\); setiap efek diuji dengan \\(F = MS_{\\text{efek}} / MS_E\\).\nTafsirkan interaksi dahulu. Jika signifikan, jelaskan polanya dengan simple effects atau Tukey pada kombinasi sel, dan beri syarat pada efek utama.\nReplikasi diperlukan untuk menguji interaksi; desain seimbang menghindari masalah urutan faktor.\n\n\nJembatan ke sesi berikutnya: Two-Way ANOVA menangani beberapa faktor tetapi hanya satu variabel dependen. Bagaimana jika kita mengukur beberapa respons sekaligus – misalnya waktu penyelesaian tugas, skor kepuasan, dan jumlah kesalahan pengguna? Pertemuan 14 memperkenalkan MANOVA.\n\n\n──────────────────────────────────────",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Two-Way ANOVA</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-13.html#interpretasi-pemahaman-pribadi",
+    "href": "chapters/bab-13.html#interpretasi-pemahaman-pribadi",
+    "title": "10  Two-Way ANOVA",
+    "section": "10.13 Interpretasi Pemahaman Pribadi",
+    "text": "10.13 Interpretasi Pemahaman Pribadi\n\nTwo-Way ANOVA digunakan untuk mengetahui pengaruh dua faktor terhadap satu variabel yang diteliti.\nBerbeda dengan One-Way ANOVA, metode ini melibatkan dua faktor sekaligus.\nTerdapat tiga hal yang diuji, yaitu pengaruh faktor pertama, pengaruh faktor kedua, dan interaksi antara keduanya.\nEfek utama digunakan untuk mengetahui pengaruh masing-masing faktor terhadap hasil penelitian.\nEfek interaksi digunakan untuk mengetahui apakah pengaruh satu faktor bergantung pada kondisi faktor lainnya.\nJika hasil pengujian signifikan, analisis dapat dilanjutkan dengan Simple Effects atau Tukey HSD.\nDari materi ini, saya memahami bahwa Two-Way ANOVA membantu menganalisis dua faktor secara bersamaan sehingga pengaruh dan hubungan keduanya dapat diketahui.",
     "crumbs": [
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Two-Way ANOVA</span>"
     ]
